@@ -6,8 +6,7 @@
       APP_GID=1000 \
       APP_GO_VERSION=0 \
       BUILD_ROOT=/opt/rallly \
-      BUILD_SRC=lukevella/rallly \
-      PRISMA_VERSION=7
+      BUILD_SRC=lukevella/rallly
 
 # :: FOREIGN IMAGES
   FROM 11notes/distroless:node-stable AS distroless-node
@@ -30,7 +29,6 @@
   ARG APP_VERSION \
       BUILD_ROOT \
       BUILD_SRC \
-      PRISMA_VERSION \
       SELF_HOSTED=true
 
   ENV PNPM_HOME="/pnpm" \
@@ -89,6 +87,8 @@
       pnpm build;
 
   RUN set -ex; \
+    PRISMA_VERSION=$(node -p "const p=require('/app/packages/database/package.json'); (p.dependencies?.prisma || p.devDependencies?.prisma || '').replace(/^[\\^~]/,'')"); \
+    [ -n "${PRISMA_VERSION}" ] || { echo "prisma version not found in packages/database/package.json"; exit 1; }; \
     mkdir -p /prisma; \
     cd /prisma; \
     npm init -y >/dev/null; \
