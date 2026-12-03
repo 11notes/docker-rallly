@@ -12,6 +12,12 @@
     "built": {
       "lukevella/rallly": "https://github.com/lukevella/rallly"
     },
+    "distroless": {
+      "layers": [
+        "11notes/distroless:localhealth",
+        "11notes/distroless:node"
+      ]
+    },
     "comparison": {
       "image": "lukevella/rallly"
     }
