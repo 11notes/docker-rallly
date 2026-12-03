@@ -95,7 +95,7 @@
     cp -r /prisma/node_modules/. ${D}/node_modules/;
 
   RUN set -ex; \
-    ENGINE=$(find /distroless${BUILD_ROOT}/node_modules -type f -name 'schema-engine-linux-musl-openssl-3.0.x' | head -n1); \
+    ENGINE=$(find /distroless${BUILD_ROOT}/node_modules -type f -name 'schema-engine-linux-musl*-openssl-3.0.x' | head -n1); \
     [ -n "${ENGINE}" ] || { echo "schema-engine binary not found"; find /distroless${BUILD_ROOT}/node_modules -name 'schema-engine*'; exit 1; }; \
     cp ${ENGINE} /distroless${BUILD_ROOT}/schema-engine; \
     chmod 755 /distroless${BUILD_ROOT}/schema-engine; \
