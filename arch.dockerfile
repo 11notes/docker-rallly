@@ -61,6 +61,17 @@
     git apply --verbose /tmp/mutations.patch;
 
   RUN set -ex; \
+    F=$(grep -rl "export function PollFooter" /src/apps/web/src | head -n1); \
+    [ -n "${F}" ] || { echo "PollFooter not found"; exit 1; }; \
+    sed -i 's/\(const isAttributionHidden = hideAttribution || poll\.space?\.hideAttribution\);/\1 || true;/' "${F}"; \
+    grep -q "hideAttribution || true;" "${F}";
+
+  RUN set -ex; \
+    F=$(grep -rl "export function PoweredByLink" /src/apps/web/src | head -n1); \
+    [ -n "${F}" ] || { echo "PoweredByLink not found"; exit 1; }; \
+    cp /tmp/powered-by-link.tsx "${F}";
+
+  RUN set -ex; \
     cd /src; \
     turbo prune --scope=@rallly/web --docker;
 
