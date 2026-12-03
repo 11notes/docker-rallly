@@ -1,5 +1,6 @@
 {
   "image": "11notes/rallly",
+  "platform":"amd64,arm64",
   "name": "rallly",
   "root": "/rallly",
   "semver": {
