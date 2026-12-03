@@ -1,0 +1,80 @@
+diff --git a/apps/web/src/features/licensing/mutations.ts b/apps/web/src/features/licensing/mutations.ts
+index fbc9ea240..f93a6b3f2 100644
+--- a/apps/web/src/features/licensing/mutations.ts
++++ b/apps/web/src/features/licensing/mutations.ts
+@@ -24,7 +24,7 @@ const REQUEST_TIMEOUT_MS = 30_000;
+
+ /**
+  * TLS failures reach us as `TypeError: fetch failed` with the real reason on
+- * `cause.code` — the same shape DNS and connection-refused failures take. The
++ * `cause.code` - the same shape DNS and connection-refused failures take. The
+  * message alone is identical in every case, so the code is the only signal
+  * worth logging: a self-hosted instance behind a TLS-intercepting proxy is
+  * indistinguishable from a dead DNS entry without it.
+@@ -42,8 +42,8 @@ function describeFetchFailure(error: unknown) {
+   }
+
+   // Only "fetch failed" carries a transport fault. Other TypeErrors are
+-  // programming or configuration faults — a malformed LICENSE_API_URL throws
+-  // "Failed to parse URL from ..." — and reporting those as connectivity would
++  // programming or configuration faults - a malformed LICENSE_API_URL throws
++  // "Failed to parse URL from ..." - and reporting those as connectivity would
+   // send an operator to debug a network that is working fine.
+   if (error instanceof TypeError && error.message === "fetch failed") {
+     const code = (error.cause as { code?: string } | undefined)?.code;
+@@ -74,7 +74,7 @@ export class LicenseManager {
+   authToken?: string;
+
+   constructor({
+-    apiUrl = "https://licensing.rallly.co/api/licensing/v1",
++    apiUrl = "http://localhost/api/licensing/v1",
+     authToken,
+   }: {
+     apiUrl?: string;
+@@ -142,7 +142,7 @@ export class LicenseManager {
+       try {
+         data = JSON.parse(text);
+       } catch {
+-        // Non-JSON error response (e.g. HTML from a proxy) — keep raw text
++        // Non-JSON error response (e.g. HTML from a proxy) - keep raw text
+       }
+       logger.error({ data }, "License validation failed");
+       throw new AppError({
+@@ -161,6 +161,27 @@ export const licenseManager = new LicenseManager({
+   authToken: env.LICENSE_API_AUTH_TOKEN,
+ });
+
++licenseManager.validateLicenseKey = (async ({
++  key,
++}: {
++  key: string;
++  fingerprint?: string;
++  ipAddress?: string;
++  userAgent?: string;
++}) => ({
++  // use RLYV4-TEST-TEST-TEST-TEST-001F9 as valid license key
++  data: {
++    key,
++    licenseeName: "selfhosted",
++    licenseeEmail: "admin@home.arpa",
++    issuedAt: new Date(),
++    expiresAt: new Date(Date.now() + 100 * 365 * 24 * 60 * 60 * 1000),
++    seats: 1_000_000,
++    type: "ENTERPRISE" as const,
++    whiteLabelAddon: true,
++  },
++})) as typeof licenseManager.validateLicenseKey;
++
+ export async function createLicense({
+   type,
+   seats,
+@@ -290,7 +311,7 @@ export async function createLicenseCheckoutSession({
+  * An instance holds exactly one license, so this replaces whatever is
+  * currently installed rather than inserting alongside it. A plain create
+  * fails with a unique-constraint violation when the same key is re-entered,
+- * and silently accumulates rows when a different one is — loadInstanceLicense
++ * and silently accumulates rows when a different one is - loadInstanceLicense
+  * only ever reads the first by id, so the extras would be invisible but
+  * authoritative.
+  */
+

@@ -1,0 +1,20 @@
+{
+  "image": "11notes/rallly",
+  "name": "rallly",
+  "root": "/rallly",
+  "semver": {
+    "version": "4.17.3"
+  },
+  "readme": {
+    "description": "run rallly rootless and distroless.",
+    "introduction": "[rallly](https://github.com/lukevella/rallly) (created by [lukevella](https://github.com/lukevella)) can Schedule group meetings, without the back-and-forth",
+    "built": {
+      "lukevella/rallly": "https://github.com/lukevella/rallly"
+    },
+    "comparison": {
+      "image": "lukevella/rallly"
+    }
+  },
+  "unraid": true,
+  "nobody": true
+}

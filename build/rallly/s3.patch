@@ -1,0 +1,25 @@
+--- a/apps/web/src/lib/storage/s3.ts	2026-12-03 00:45:00.374595800 +0000
++++ b/apps/web/src/lib/storage/s3.ts	2026-12-03 00:45:00.377725337 +0000
+@@ -1,7 +1,12 @@
++import { Agent } from "node:https";
+ import { S3Client } from "@aws-sdk/client-s3";
+ 
+ import { env } from "@/env";
+ 
++// Accept self-signed / untrusted TLS certificates for the S3 endpoint only.
++// Opt-in via S3_ALLOW_SELF_SIGNED=true. Prefer NODE_EXTRA_CA_CERTS where possible.
++const allowSelfSigned = process.env.S3_ALLOW_SELF_SIGNED === "true";
++
+ export function getS3Client() {
+   if (
+     !env.S3_BUCKET_NAME ||
+@@ -22,6 +27,9 @@
+     forcePathStyle: true,
+     // Disable default CRC32 checksums for S3-compatible stores
+     requestChecksumCalculation: "WHEN_REQUIRED",
++    ...(allowSelfSigned
++      ? { requestHandler: { httpsAgent: new Agent({ rejectUnauthorized: false }) } }
++      : {}),
+   });
+ 
+   return s3Client;
