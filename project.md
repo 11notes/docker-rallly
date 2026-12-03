@@ -1,3 +1,5 @@
+${{ image: UI.png }}
+
 ${{ content_synopsis }} This image will run Rallly [rootless](https://github.com/11notes/RTFM/blob/main/linux/container/image/rootless.md) and [distroless](https://github.com/11notes/RTFM/blob/main/linux/container/image/distroless.md) for more security and convenience. This image accepts any valid license key and unlocks all features by default. Use ```RLYV4-TEST-TEST-TEST-TEST-001F9``` as valid license key.
 
 ${{ content_uvp }} Good question! Because ...
