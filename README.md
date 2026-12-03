@@ -12,7 +12,9 @@ run rallly rootless and distroless.
 ![UI](https://github.com/11notes/docker-rallly/blob/master/img/UI.png?raw=true)
 
 # SYNOPSIS 📖
-**What can I do with this?** This image will run Rallly [rootless](https://github.com/11notes/RTFM/blob/main/linux/container/image/rootless.md) and [distroless](https://github.com/11notes/RTFM/blob/main/linux/container/image/distroless.md) for more security and convenience. This image accepts any valid license key and unlocks all features by default. Use ```RLYV4-TEST-TEST-TEST-TEST-001F9``` as valid license key.
+**What can I do with this?** This image will run Rallly [rootless](https://github.com/11notes/RTFM/blob/main/linux/container/image/rootless.md) and [distroless](https://github.com/11notes/RTFM/blob/main/linux/container/image/distroless.md) for more security and convenience. This image accepts any valid license key and unlocks all Enterprise features by default. Use ```RLYV4-TEST-TEST-TEST-TEST-001F9``` as valid Enterprise license key. You can also [buy](https://support.rallly.co/self-hosting/licensing) a license key for 49 USD or 499 USD to support the author (not me!!!) directly.
+
+![LICENSE](https://github.com/11notes/docker-rallly/blob/master/img/license.png?raw=true)
 
 # UNIQUE VALUE PROPOSITION 💶
 **Why should I run this image and not the other image(s) that already exist?** Good question! Because ...
@@ -188,11 +190,14 @@ docker pull quay.io/11notes/rallly:4.17.3
 * [11notes/rallly](https://github.com/11notes/docker-rallly)
 
 # PARENT IMAGE 🏛️
-* [${{ json_readme_parent_image }}](${{ json_readme_parent_url }})
+> [!IMPORTANT]
+>This image is not based on another image but uses [scratch](https://hub.docker.com/_/scratch) as the starting layer.
+>The image consists of the following distroless layers that were added:
+>* [11notes/distroless:localhealth](https://github.com/11notes/docker-distroless/blob/master/localhealth.dockerfile) - app to execute HTTP requests only on 127.0.0.1
+>* [11notes/distroless:node](https://github.com/11notes/docker-distroless/blob/master/node.dockerfile) - runtime for javascript applications
 
 # BUILT WITH 🧰
 * [lukevella/rallly](https://github.com/lukevella/rallly)
-* [11notes/util](https://github.com/11notes/docker-util)
 
 # GENERAL TIPS 📌
 > [!TIP]
@@ -202,4 +207,4 @@ docker pull quay.io/11notes/rallly:4.17.3
 # ElevenNotes™️
 This image is provided to you at your own risk. Always make backups before updating an image to a different version. Check the [releases](https://github.com/11notes/docker-rallly/releases) for breaking changes. If you have any problems with using this image simply raise an [issue](https://github.com/11notes/docker-rallly/issues), thanks. If you have a question or inputs please create a new [discussion](https://github.com/11notes/docker-rallly/discussions) instead of an issue. You can find all my other repositories on [github](https://github.com/11notes?tab=repositories).
 
-*created 03.12.2026, 11:30:14 (CET)*
+*created 03.12.2026, 11:43:02 (CET)*
