@@ -35,10 +35,10 @@ If you value security, simplicity and optimizations to the extreme, then this im
 # COMPARISON 🏁
 Below you find a comparison between this image and the most used or original one.
 
-| **image** | **size on disk** | **init default as** | **[distroless](https://github.com/11notes/RTFM/blob/main/linux/container/image/distroless.md)** | supported architectures
-| ---: | ---: | :---: | :---: | :---: |
-| 11notes/rallly | 473MB | 1000:1000 | ✅ | amd64, arm64 |
-| lukevella/rallly | 1029MB | 100:101 | ❌ | amd64, arm64 |
+| **image** | **size on disk** | **init default as** | **[distroless](https://github.com/11notes/RTFM/blob/main/linux/container/image/distroless.md)** | supported architectures | total CVEs (critical/high/medium)
+| ---: | ---: | :---: | :---: | :---: | :--- |
+| 11notes/rallly | 473MB | 1000:1000 | ✅ | amd64, arm64 | 0/0/0
+| lukevella/rallly | 1029MB | 100:101 | ❌ | amd64, arm64 | 1/56/17
 
 # COMPOSE ✂️
 ```yaml
@@ -208,4 +208,4 @@ docker pull quay.io/11notes/rallly:4.18.0
 # ElevenNotes™️
 This image is provided to you at your own risk. Always make backups before updating an image to a different version. Check the [releases](https://github.com/11notes/docker-rallly/releases) for breaking changes. If you have any problems with using this image simply raise an [issue](https://github.com/11notes/docker-rallly/issues), thanks. If you have a question or inputs please create a new [discussion](https://github.com/11notes/docker-rallly/discussions) instead of an issue. You can find all my other repositories on [github](https://github.com/11notes?tab=repositories).
 
-*created 15.12.2026, 11:58:50 (CET)*
+*created 15.12.2026, 13:29:37 (CET)*
