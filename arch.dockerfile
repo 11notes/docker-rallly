@@ -4,13 +4,36 @@
 # GLOBAL
   ARG APP_UID=1000 \
       APP_GID=1000 \
-      APP_GO_VERSION=0 \
-      BUILD_ROOT=/opt/rallly \
-      BUILD_SRC=lukevella/rallly
+      APP_GO_VERSION=0
+
+# APP
+  ARG BUILD_NODE_VERSION=24 \
+      BUILD_SRC=lukevella/rallly \
+      BUILD_ROOT=/opt/rallly
 
 # :: FOREIGN IMAGES
+  FROM 11notes/util AS util
   FROM 11notes/distroless:node-stable AS distroless-node
   FROM 11notes/distroless:localhealth AS distroless-localhealth
+
+
+# ╔═════════════════════════════════════════════════════╗
+# ║                      SOURCE                         ║
+# ╚═════════════════════════════════════════════════════╝
+  FROM node:${BUILD_NODE_VERSION}-alpine AS source
+  ARG BUILD_SRC \
+      APP_VERSION
+  COPY --from=util / /
+
+  RUN set -ex; \
+    eleven cve prepare;
+
+  RUN set -ex; \
+    eleven git clone https://github.com/${BUILD_SRC}.git v${APP_VERSION} /src;
+
+  RUN set -ex; \
+    eleven cve node /src;
+
 
 # ╔═════════════════════════════════════════════════════╗
 # ║                       BUILD                         ║
@@ -25,7 +48,8 @@
 
 
 # :: RALLLY
-  FROM node:24-alpine AS build
+  FROM node:${BUILD_NODE_VERSION}-alpine AS build
+  COPY --from=source /src /src
   ARG APP_VERSION \
       BUILD_ROOT \
       BUILD_SRC \
@@ -48,9 +72,6 @@
     pnpm install -g corepack; \
     corepack enable; \
     pnpm add -g turbo;
-
-  RUN set -ex; \
-    git clone https://github.com/${BUILD_SRC}.git -b v${APP_VERSION} /src;
 
   COPY ./build/rallly/ /tmp/
   RUN set -ex; \
