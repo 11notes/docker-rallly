@@ -50,6 +50,7 @@
 # :: RALLLY
   FROM node:${BUILD_NODE_VERSION}-alpine AS build
   COPY --from=source /src /src
+  COPY --from=util / /
   ARG APP_VERSION \
       BUILD_ROOT \
       BUILD_SRC \
@@ -61,6 +62,9 @@
       NEXT_TELEMETRY_DISABLED=1 \
       NEXT_PUBLIC_APP_VERSION=${APP_VERSION} \
       NEXT_PUBLIC_SELF_HOSTED=${SELF_HOSTED}
+
+  RUN set -ex; \
+    eleven cve prepare;
 
   RUN set -ex; \
     apk --no-cache --update add \
@@ -113,7 +117,9 @@
     mkdir -p /prisma; \
     cd /prisma; \
     npm init -y >/dev/null; \
-    npm add prisma@${PRISMA_VERSION};
+    npm add prisma@${PRISMA_VERSION} --package-lock-only --ignore-scripts; \
+    GRYPE_ALLOW_MAJOR="deepmerge-ts,@hono/node-server" eleven cve node /prisma; \
+    npm ci;
 
   RUN set -ex; \
     D=/distroless${BUILD_ROOT}; \
